@@ -1,14 +1,18 @@
-CREATE TABLE IF NOT EXISTS 'autokuca' (
+CREATE TABLE IF NOT EXISTS `automobili` (
+
   `id` INT(11) NOT NULL AUTO_INCREMENT,
   `marka` VARCHAR(250) NOT NULL,
   `model` VARCHAR(250) NOT NULL,
   `motor` VARCHAR(250) NOT NULL,
-  `snaga` VARCHAR(250) NOT NULL,
+  `snaga` INT(50) NOT NULL,
+  `mjenJac` VARCHAR(250) NOT NULL,
+  `boja` VARCHAR(250) NOT NULL,
+  `gorivo` VARCHAR(250) NOT NULL,
   `km` INT(11) NOT NULL DEFAULT 0,
-  `godiste` INT(11) NOT NULL DEFAULT 0,
-  'cijena` DECIMAL(10,2) NOT NULL DEFAULT 0.00,'
-  PRIMARY KEY (`id`),
-  FULLTEXT KEY `ft_autokuca` (`naziv`, `adresa`, `grad`),
-  KEY `idx_autokuca_grad` (`grad`),
-  KEY `idx_autokuca_zupanija` (`zupanija`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `godiste` INT(11) NOT NULL,
+  `cijena` DECIMAL(10,2) NOT NULL,
+  `dodano` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `registriran_do` DATE NOT NULL,
+  `prodan` TINYINT(1) NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`) 
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_croatian_ci;
